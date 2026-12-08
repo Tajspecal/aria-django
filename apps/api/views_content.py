@@ -2,7 +2,7 @@
 from datetime import timedelta
 
 from django.conf import settings
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie
 
@@ -90,6 +90,12 @@ def words(request):
         catalog = serialize_concepts()
         data['catalogConcepts'] = catalog['concepts']
         data['categories'] = catalog['categories']
+        data['availableTranslationLanguages'] = list(
+            DictionaryEntry.objects.values('language__code')
+            .annotate(total_words=Count('id'))
+            .order_by('-total_words', 'language__code')
+            .values_list('language__code', flat=True)
+        )
     return data
 
 
