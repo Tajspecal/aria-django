@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 
-from .models import KnownLanguage, User
+from .models import User, UserLanguage
 
 admin.site.site_header = 'Aria · модерация'
 admin.site.site_title = 'Aria'
@@ -21,10 +21,12 @@ class AriaUserChangeForm(UserChangeForm):
         fields = '__all__'
 
 
-class KnownLanguageInline(admin.TabularInline):
-    model = KnownLanguage
+class UserLanguageInline(admin.TabularInline):
+    model = UserLanguage
     extra = 0
     raw_id_fields = ('language',)
+    fields = ('language', 'level', 'is_studying', 'is_active', 'created_at')
+    readonly_fields = ('created_at',)
 
 
 @admin.register(User)
@@ -42,4 +44,4 @@ class UserAdmin(DjangoUserAdmin):
     add_fieldsets = DjangoUserAdmin.add_fieldsets + (
         ('Aria', {'fields': ('email', 'display_name')}),
     )
-    inlines = [KnownLanguageInline]
+    inlines = [UserLanguageInline]

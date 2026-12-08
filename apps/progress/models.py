@@ -17,22 +17,6 @@ class UserStats(models.Model):
         return f'Статистика {self.user_id}'
 
 
-class CourseEnrollment(models.Model):
-    """Курс (изучаемый язык) пользователя."""
-
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, models.CASCADE, related_name='enrollments')
-    language = models.ForeignKey('catalog.Language', models.CASCADE, related_name='+')
-    is_active = models.BooleanField('основной курс', default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(fields=['user', 'language'], name='uniq_enrollment'),
-        ]
-        verbose_name = 'курс пользователя'
-        verbose_name_plural = 'курсы пользователей'
-
-
 class LessonCompletion(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, models.CASCADE, related_name='completions')
     lesson = models.ForeignKey('learning.Lesson', models.CASCADE, related_name='completions')

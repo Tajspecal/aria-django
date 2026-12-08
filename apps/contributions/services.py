@@ -2,7 +2,7 @@
 from django.db import transaction
 from django.utils import timezone
 
-from apps.accounts.models import KnownLanguage
+from apps.accounts.models import UserLanguage
 from apps.catalog.models import Concept, DictionaryEntry, WordExample
 
 from . import csv_io, voting
@@ -13,7 +13,9 @@ OPEN_STATUSES = (Submission.PENDING, Submission.EXPORTED)
 
 def _known_levels(user_ids):
     levels = {}
-    for uid, lid, level in KnownLanguage.objects.filter(user_id__in=user_ids).values_list(
+    for uid, lid, level in UserLanguage.objects.filter(
+        user_id__in=user_ids, level__isnull=False,
+    ).values_list(
         'user_id', 'language_id', 'level',
     ):
         levels.setdefault(uid, {})[lid] = level

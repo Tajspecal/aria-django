@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import CourseEnrollment, LessonCompletion, UserStats, WordProgress
+from .models import LessonCompletion, UserStats, WordProgress
 
 
 @admin.register(UserStats)
@@ -8,13 +8,6 @@ class UserStatsAdmin(admin.ModelAdmin):
     list_display = ('user',)
     search_fields = ('user__username',)
     raw_id_fields = ('user',)
-
-
-@admin.register(CourseEnrollment)
-class CourseEnrollmentAdmin(admin.ModelAdmin):
-    list_display = ('user', 'language', 'is_active')
-    list_filter = ('language',)
-    raw_id_fields = ('user', 'language')
 
 
 @admin.register(LessonCompletion)

@@ -15,9 +15,8 @@ from django.utils.http import urlsafe_base64_decode
 from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie
 
-from apps.accounts.models import KnownLanguage, User
+from apps.accounts.models import User, UserLanguage
 from apps.catalog.models import Language
-from apps.progress.models import CourseEnrollment
 
 from .payloads import serialize_me
 from .utils import ApiError, api, clean_str, read_json
@@ -82,8 +81,15 @@ def register(request):
                 license_accepted_at=timezone.now(),
             )
             if native is not None:
-                KnownLanguage.objects.create(user=user, language=native, level='native')
-            CourseEnrollment.objects.create(user=user, language=study_language, is_active=True)
+                UserLanguage.objects.create(user=user, language=native, level='native')
+            enrollment, _ = UserLanguage.objects.get_or_create(
+                user=user,
+                language=study_language,
+                defaults={'level': None},
+            )
+            enrollment.is_studying = True
+            enrollment.is_active = True
+            enrollment.save(update_fields=['is_studying', 'is_active'])
     except IntegrityError:
         raise ApiError('Этот email или ник уже занят', 409, 'taken')
 
@@ -127,14 +133,18 @@ def course_enroll(request):
     if not language.is_study_language:
         raise ApiError('Выберите один из 62 иранских языков для изучения')
 
-    enrollment, _ = CourseEnrollment.objects.get_or_create(
+    enrollment, _ = UserLanguage.objects.get_or_create(
         user=request.user,
         language=language,
+        defaults={'level': None},
     )
+    enrollment.is_studying = True
     if data.get('activate', True):
-        CourseEnrollment.objects.filter(user=request.user).update(is_active=False)
+        UserLanguage.objects.filter(
+            user=request.user, is_studying=True,
+        ).exclude(pk=enrollment.pk).update(is_active=False)
         enrollment.is_active = True
-        enrollment.save(update_fields=['is_active'])
+    enrollment.save(update_fields=['is_studying', 'is_active'])
     return {'me': serialize_me(request.user)}
 
 
@@ -233,9 +243,9 @@ def known_language_set(request):
     if lang is None:
         raise ApiError('Укажите язык')
     level = data.get('level')
-    if level not in dict(KnownLanguage.LEVELS):
+    if level not in dict(UserLanguage.LEVELS):
         raise ApiError('Некорректный уровень')
-    KnownLanguage.objects.update_or_create(
+    UserLanguage.objects.update_or_create(
         user=request.user, language=lang, defaults={'level': level},
     )
     return {'me': serialize_me(request.user)}
@@ -244,5 +254,7 @@ def known_language_set(request):
 @api(methods=('POST',), auth=True)
 def known_language_remove(request):
     data = read_json(request)
-    KnownLanguage.objects.filter(user=request.user, language__code=data.get('iso')).delete()
+    languages = UserLanguage.objects.filter(user=request.user, language__code=data.get('iso'))
+    languages.filter(is_studying=True).update(level=None)
+    languages.filter(is_studying=False).delete()
     return {'me': serialize_me(request.user)}

@@ -3,6 +3,7 @@ import uuid
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.utils import timezone
 
 
 class User(AbstractUser):
@@ -41,8 +42,8 @@ class User(AbstractUser):
         return '@' + self.username
 
 
-class KnownLanguage(models.Model):
-    """«Языковой паспорт»: языки, которые человек знает, и уровень."""
+class UserLanguage(models.Model):
+    """Связь пользователя с языком: знание и/или активное изучение."""
 
     LEVELS = [
         ('native', 'Родной'),
@@ -53,16 +54,23 @@ class KnownLanguage(models.Model):
         ('a1', 'A1 · Азы'),
     ]
 
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, models.CASCADE, related_name='known_languages')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, models.CASCADE, related_name='languages')
     language = models.ForeignKey('catalog.Language', models.CASCADE, related_name='+')
-    level = models.CharField(max_length=6, choices=LEVELS)
+    level = models.CharField(max_length=6, choices=LEVELS, null=True, blank=True)
+    is_studying = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=['user', 'language'], name='uniq_known_language'),
+            models.UniqueConstraint(fields=['user', 'language'], name='uniq_user_language'),
+            models.CheckConstraint(
+                condition=models.Q(is_active=False) | models.Q(is_studying=True),
+                name='active_language_must_be_studying',
+            ),
         ]
-        verbose_name = 'известный язык'
-        verbose_name_plural = 'известные языки'
+        verbose_name = 'язык пользователя'
+        verbose_name_plural = 'языки пользователей'
 
     def __str__(self):
         return f'{self.user_id}: {self.language_id} {self.level}'

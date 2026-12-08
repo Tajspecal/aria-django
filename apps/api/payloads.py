@@ -5,7 +5,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.utils import timezone
 
-from apps.accounts.models import KnownLanguage, User
+from apps.accounts.models import User, UserLanguage
 from apps.catalog.models import (
     Concept,
     Language,
@@ -15,7 +15,6 @@ from apps.catalog.models import (
 )
 from apps.contributions import voting
 from apps.contributions.models import Submission, WordVote
-from apps.progress.models import CourseEnrollment
 
 UI = settings.ARIA_UI_LANGS
 DEFAULT_SCRIPTS = ['cyrillic', 'latin']
@@ -101,7 +100,9 @@ def _speaker_data(user_ids):
     """{user_id: (native_language_id, {language_id: level})}."""
     natives = dict(User.objects.filter(id__in=user_ids).values_list('id', 'native_language_id'))
     known = defaultdict(dict)
-    for uid, lid, level in KnownLanguage.objects.filter(user_id__in=user_ids).values_list(
+    for uid, lid, level in UserLanguage.objects.filter(
+        user_id__in=user_ids, level__isnull=False,
+    ).values_list(
         'user_id', 'language_id', 'level',
     ):
         known[uid][lid] = level
@@ -260,14 +261,14 @@ def serialize_me(user) -> dict:
     lang_codes = dict(Language.objects.values_list('id', 'code'))
     known = [
         {'iso': lang_codes.get(k.language_id, ''), 'level': k.level, 'levelLabel': k.get_level_display()}
-        for k in KnownLanguage.objects.filter(user=user).order_by('id')
+        for k in UserLanguage.objects.filter(user=user, level__isnull=False).order_by('id')
     ]
     enrolled = [
         {
             'iso': lang_codes.get(e.language_id, ''),
             'active': e.is_active,
         }
-        for e in CourseEnrollment.objects.filter(user=user).order_by('id')
+        for e in UserLanguage.objects.filter(user=user, is_studying=True).order_by('id')
     ]
     user_settings = {'showIPA': True, 'autoAudio': True, 'notifications': True}
     user_settings.update(user.settings_json or {})
