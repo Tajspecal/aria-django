@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Главная</a> ›
+  <a href="../">Заявки на слова</a> › Инструкция для ИИ
+</div>
+{% endblock %}
+
+{% block content %}
+<p>
+  Вставьте этот текст в ИИ вместе с файлом выгрузки заявок. Если в базе уже есть понятия,
+  приложите ещё и <a href="../existing-concepts/">список существующих понятий (CSV)</a>:
+  тогда ИИ не создаст дубликатов. Список категорий в тексте берётся из вашей базы.
+</p>
+<p><a class="button" href="?download=1">Скачать как .txt</a></p>
+<textarea readonly rows="32" style="width:100%;font-family:monospace;font-size:13px">{{ prompt_text }}</textarea>
+{% endblock %}

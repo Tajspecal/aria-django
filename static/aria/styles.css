@@ -1,0 +1,79 @@
+body {
+  font-family: 'Noto Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-arabic,
+[dir="rtl"] {
+  font-family: 'Noto Naskh Arabic', 'Noto Sans', serif;
+  line-height: 1.8;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Signature Blended Gradient: Luminous Sky-Cyan (#0EA5E9) -> Periwinkle-Indigo (#4353D8) -> Rich Violet (#7C3AED) */
+.aria-gradient {
+  background: linear-gradient(135deg, #0EA5E9 0%, #4353D8 52%, #7C3AED 100%);
+}
+.aria-gradient-cobalt {
+  background: linear-gradient(135deg, #38BDF8 0%, #4353D8 65%, #6366F1 100%);
+}
+/* Airy Frosted Sky-Violet Hero Surface (Light & Dark) */
+.aria-hero-banner {
+  background: linear-gradient(135deg, #E0F2FE 0%, #DBEAFE 45%, #EDE9FE 100%);
+}
+.dark .aria-hero-banner {
+  background: linear-gradient(135deg, #0C4A6E 0%, #2E389E 52%, #5B21B6 100%);
+}
+
+/* 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Tactile 3D Lesson Path Node */
+.lesson-node-3d {
+  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.24);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.lesson-node-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.24);
+}
+
+/* Smooth Inline Screen Transition */
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.screen-enter {
+  animation: screenFadeIn 0.18s ease-out forwards;
+}

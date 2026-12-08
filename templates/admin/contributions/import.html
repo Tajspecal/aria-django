@@ -1,0 +1,90 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Главная</a> ›
+  <a href="../">Заявки на слова</a> › Загрузка ответа ИИ
+</div>
+{% endblock %}
+
+{% block content %}
+{% if not parsed %}
+  <p>
+    Загрузите CSV, который вернул ИИ. Сначала файл только проверяется:
+    ничего не записывается, пока вы не подтвердите импорт на следующем шаге.
+  </p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="step" value="preview">
+    <p><label>Файл CSV: <input type="file" name="csv_file" accept=".csv,text/csv,text/plain"></label></p>
+    <p>
+      <label>Или вставьте текст:<br>
+        <textarea name="csv_text" rows="10" style="width:100%;font-family:monospace"></textarea>
+      </label>
+    </p>
+    <input type="submit" value="Проверить файл" class="default">
+  </form>
+{% else %}
+  {% for error in parsed.file_errors %}
+    <p class="errornote">{{ error }}</p>
+  {% endfor %}
+
+  {% if not parsed.file_errors %}
+    <p>
+      Строк без ошибок: <strong>{{ importable }}</strong> ·
+      с пометкой «сомнение»: <strong>{{ ambiguous }}</strong> ·
+      с ошибками (будут пропущены): <strong>{{ failed }}</strong>
+    </p>
+
+    <table style="width:100%">
+      <thead>
+        <tr>
+          <th>Строка</th><th>Заявка</th><th>Понятие</th><th>Часть речи · категория</th><th>Проверка</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in parsed.rows %}
+        <tr>
+          <td>{{ row.line }}</td>
+          <td>
+            {% if row.submission %}
+              {{ row.submission.source_word }} → <strong>{{ row.submission.target_word }}</strong>
+              ({{ row.submission.target_language.code }})
+            {% else %}№{{ row.data.id|default:"?" }}{% endif %}
+          </td>
+          <td>
+            {% if row.data.existing_concept_id %}
+              существующее №{{ row.data.existing_concept_id }}
+            {% else %}
+              {{ row.data.meaning_en }}
+            {% endif %}
+          </td>
+          <td>{{ row.data.part_of_speech }} · {{ row.data.category_code }} · ур. {{ row.data.difficulty_level }}</td>
+          <td>
+            {% for error in row.errors %}<div style="color:#ba2121">✗ {{ error }}</div>{% endfor %}
+            {% for warning in row.warnings %}<div style="color:#b36b00">⚠ {{ warning }}</div>{% endfor %}
+            {% if not row.errors and not row.warnings %}<span style="color:#2e7d32">✓ ок</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if importable or ambiguous %}
+    <form method="post" style="margin-top:20px">
+      {% csrf_token %}
+      <input type="hidden" name="step" value="apply">
+      <textarea name="csv_text" hidden>{{ csv_text }}</textarea>
+      {% if ambiguous %}
+      <p><label><input type="checkbox" name="include_ambiguous">
+        Импортировать и строки с пометкой «сомнение» ({{ ambiguous }})</label></p>
+      {% endif %}
+      <input type="submit" value="Импортировать в словарь" class="default">
+      <a href="." style="margin-left:12px">Начать заново</a>
+    </form>
+    {% endif %}
+  {% else %}
+    <p><a href=".">Загрузить другой файл</a></p>
+  {% endif %}
+{% endif %}
+{% endblock %}

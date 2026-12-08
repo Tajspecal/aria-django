@@ -1,0 +1,590 @@
+[
+ {
+  "iso": "sgh",
+  "glyph": "Х̌уғ",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Шуғнонӣ"
+ },
+ {
+  "iso": "tgk",
+  "glyph": "Тоҷ",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Тоҷикӣ"
+ },
+ {
+  "iso": "yai",
+  "glyph": "Яғн",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Яғнобӣ"
+ },
+ {
+  "iso": "bal",
+  "glyph": "بلو",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin",
+   "cyrillic"
+  ],
+  "name_tgk": "Балучӣ"
+ },
+ {
+  "iso": "fas",
+  "glyph": "فا",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Форсӣ"
+ },
+ {
+  "iso": "wbl",
+  "glyph": "Х̌ик",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Вахонӣ"
+ },
+ {
+  "iso": "srh",
+  "glyph": "Сар",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Сарикӯлӣ"
+ },
+ {
+  "iso": "yah",
+  "glyph": "Йӯз",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Язгуломӣ"
+ },
+ {
+  "iso": "isk",
+  "glyph": "Шко",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Ишкошимӣ"
+ },
+ {
+  "iso": "mnj",
+  "glyph": "منج",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Мунҷонӣ"
+ },
+ {
+  "iso": "pus",
+  "glyph": "پښت",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Пашту"
+ },
+ {
+  "iso": "oss",
+  "glyph": "Иро",
+  "rtl": false,
+  "scripts": [
+   "cyrillic"
+  ],
+  "name_tgk": "Осетинӣ"
+ },
+ {
+  "iso": "kmr",
+  "glyph": "Kur",
+  "rtl": false,
+  "scripts": [
+   "latin",
+   "arabic"
+  ],
+  "name_tgk": "Курдӣ"
+ },
+ {
+  "iso": "ckb",
+  "glyph": "سور",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Соранӣ"
+ },
+ {
+  "iso": "tly",
+  "glyph": "Tol",
+  "rtl": false,
+  "scripts": [
+   "latin",
+   "cyrillic"
+  ],
+  "name_tgk": "Толишӣ"
+ },
+ {
+  "iso": "glk",
+  "glyph": "گیل",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Гилакӣ"
+ },
+ {
+  "iso": "mzn",
+  "glyph": "ماز",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Мозандаронӣ"
+ },
+ {
+  "iso": "zza",
+  "glyph": "Zaz",
+  "rtl": false,
+  "scripts": [
+   "latin"
+  ],
+  "name_tgk": "Зазакӣ"
+ },
+ {
+  "iso": "prs",
+  "glyph": "دری",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Дарӣ"
+ },
+ {
+  "iso": "ydg",
+  "glyph": "یید",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Йидға"
+ },
+ {
+  "iso": "oru",
+  "glyph": "اور",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Ормурӣ"
+ },
+ {
+  "iso": "prc",
+  "glyph": "پرا",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Парачӣ"
+ },
+ {
+  "iso": "rut",
+  "glyph": "Руш",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Рӯшонӣ"
+ },
+ {
+  "iso": "brt",
+  "glyph": "Бар",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Бартангӣ"
+ },
+ {
+  "iso": "khf",
+  "glyph": "Хуф",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Хуфӣ"
+ },
+ {
+  "iso": "oro",
+  "glyph": "Оро",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Орошорӣ"
+ },
+ {
+  "iso": "sgl",
+  "glyph": "Сан",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Сангличӣ"
+ },
+ {
+  "iso": "zeb",
+  "glyph": "Зеб",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Зебокӣ"
+ },
+ {
+  "iso": "bgn",
+  "glyph": "بلو",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Балучии ғарбӣ"
+ },
+ {
+  "iso": "bcc",
+  "glyph": "مکر",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Балучии ҷанубӣ"
+ },
+ {
+  "iso": "bgp",
+  "glyph": "سل",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Балучии шарқӣ"
+ },
+ {
+  "iso": "bsh",
+  "glyph": "بشا",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Башкардӣ"
+ },
+ {
+  "iso": "kdz",
+  "glyph": "کوم",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Кумзарӣ"
+ },
+ {
+  "iso": "lri",
+  "glyph": "لری",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Лурии шимолӣ"
+ },
+ {
+  "iso": "bqi",
+  "glyph": "بخت",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Бахтиёрӣ"
+ },
+ {
+  "iso": "luz",
+  "glyph": "لر",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Лурии ҷанубӣ"
+ },
+ {
+  "iso": "sdh",
+  "glyph": "کله",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Курдии ҷанубӣ"
+ },
+ {
+  "iso": "hac",
+  "glyph": "هور",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Ҳаврамӣ"
+ },
+ {
+  "iso": "lki",
+  "glyph": "لکی",
+  "rtl": true,
+  "scripts": [
+   "arabic",
+   "latin"
+  ],
+  "name_tgk": "Лакӣ"
+ },
+ {
+  "iso": "smy",
+  "glyph": "سمن",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Семнонӣ"
+ },
+ {
+  "iso": "sgr",
+  "glyph": "سنگ",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Сангсарӣ"
+ },
+ {
+  "iso": "lsa",
+  "glyph": "لاس",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Лосгирдӣ"
+ },
+ {
+  "iso": "soj",
+  "glyph": "سوه",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Соӣ"
+ },
+ {
+  "iso": "ntj",
+  "glyph": "نطن",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Натанзӣ"
+ },
+ {
+  "iso": "nyq",
+  "glyph": "نای",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Ноинӣ"
+ },
+ {
+  "iso": "kfm",
+  "glyph": "خون",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Хонсорӣ"
+ },
+ {
+  "iso": "gzi",
+  "glyph": "گزی",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Газӣ"
+ },
+ {
+  "iso": "vaf",
+  "glyph": "وفس",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Вафсӣ"
+ },
+ {
+  "iso": "ats",
+  "glyph": "آشت",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Оштиёнӣ"
+ },
+ {
+  "iso": "tks",
+  "glyph": "تاک",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Токистонӣ"
+ },
+ {
+  "iso": "rdb",
+  "glyph": "رود",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Рӯдборӣ"
+ },
+ {
+  "iso": "goz",
+  "glyph": "گوز",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Гузархонӣ"
+ },
+ {
+  "iso": "ttt",
+  "glyph": "Tat",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Тотӣ"
+ },
+ {
+  "iso": "jpr",
+  "glyph": "بخا",
+  "rtl": false,
+  "scripts": [
+   "cyrillic",
+   "latin"
+  ],
+  "name_tgk": "Бухорӣ"
+ },
+ {
+  "iso": "haz",
+  "glyph": "هزا",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Ҳазорагӣ"
+ },
+ {
+  "iso": "aiq",
+  "glyph": "ایم",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Аймоқӣ"
+ },
+ {
+  "iso": "phv",
+  "glyph": "پهل",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Паҳлавонӣ"
+ },
+ {
+  "iso": "deh",
+  "glyph": "دهو",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Деҳворӣ"
+ },
+ {
+  "iso": "lrl",
+  "glyph": "اچم",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Лористонӣ"
+ },
+ {
+  "iso": "fay",
+  "glyph": "فار",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Форсии ҷанубӣ"
+ },
+ {
+  "iso": "pbt",
+  "glyph": "پښت",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Паштуи ҷанубӣ"
+ },
+ {
+  "iso": "wne",
+  "glyph": "وني",
+  "rtl": true,
+  "scripts": [
+   "arabic"
+  ],
+  "name_tgk": "Ванетсӣ"
+ }
+]
