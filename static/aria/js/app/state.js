@@ -74,7 +74,6 @@
     // Single Active Study Course
     activeCourseIso: 'sgh',
     enrolledCourses: ['sgh', 'yai', 'bal', 'fas'],
-    courseLevels: { sgh: 1.4, tgk: 5.0, yai: 1.1, fas: 2.8, bal: 1.0 },
   
     // Known Languages
     knownLanguages: [
@@ -83,29 +82,13 @@
       { iso: 'wbl', level: 'B2 · Разговорный' }
     ],
   
-    // User Progress & Achievements
-    userXP: 1240,
-    userStreak: 12,
+    // User settings
     settings: {
       showIPA: true,
       autoAudio: true,
       notifications: true
     },
     profileSubTab: 'users',
-    rankingLangFilter: 'all',
-    leaderboardEntries: [
-      { id: 'lb_1', name: 'Нигора С.', handle: '@nigora_yaghnob', langIso: 'yai', xp: 1890, streak: 21, isCurrentUser: false },
-      { id: 'lb_2', name: 'Kambiz B.', handle: '@kambiz_baloch', langIso: 'bal', xp: 1520, streak: 16, isCurrentUser: false },
-      { id: 'lb_me', name: 'MIRZOBOQI RAHIMZODA (Имрон)', handle: '@faridun_pamir', langIso: 'sgh', xp: 1240, streak: 12, isCurrentUser: true },
-      { id: 'lb_3', name: 'Рустам М.', handle: '@rustam_khorog', langIso: 'sgh', xp: 980, streak: 9, isCurrentUser: false },
-      { id: 'lb_4', name: 'Мадина Т.', handle: '@madina_iranist', langIso: 'fas', xp: 760, streak: 7, isCurrentUser: false }
-    ],
-    achievements: [
-      { id: 'ach_1', icon: '🏔️', title: { ru: 'Исследователь Памира', tgk: 'Муҳаққиқи Помир', en: 'Pamir Explorer' }, desc: { ru: 'Изучено 25+ шугнанских лексем', tgk: '25+ вожаи шуғнонӣ омӯхта шуд', en: '25+ Shughni lexemes learned' }, progress: 100 },
-      { id: 'ach_2', icon: '🔗', title: { ru: 'Хранитель когнатов', tgk: 'Нигаҳбони когнатҳо', en: 'Cognate Keeper' }, desc: { ru: '15 сравнений когнатов', tgk: '15 муқоисаи когнатҳо', en: '15 cognate comparisons' }, progress: 80 },
-      { id: 'ach_3', icon: '🔥', title: { ru: 'Ударная серия', tgk: 'Силсилаи рӯзҳо', en: 'Streak Master' }, desc: { ru: '12 дней непрерывных занятий', tgk: '12 рӯзи омӯзиши пайдарпай', en: '12 consecutive study days' }, progress: 100 },
-      { id: 'ach_4', icon: '✍️', title: { ru: 'Мастер диакритики', tgk: 'Устоди ҳарфҳои махсус', en: 'Diacritic Expert' }, desc: { ru: 'Добавлено 5 слов с IPA', tgk: '5 вожа бо IPA илова шуд', en: 'Added 5 words with IPA' }, progress: 60 }
-    ],
   
     // Social Graph
     socialUsers: [
@@ -123,10 +106,7 @@
     chatSearchOpen: false,
     chatComposeOpen: false,
   
-    // Active Lesson & Dictionary Context
-    activeLessonId: null,
-    lessonQuizChoice: null,
-    lessonQuizAnswered: false,
+    // Dictionary Context
     selectedConceptId: 'c_water',
   
     // Dictionary Search, Compact ISO Direction Switcher & Multi-Language Checkboxes
@@ -145,41 +125,8 @@
     subScript: 'cyrillic',
     subNewConcept: false,
   
-    // Games Inline State
-    fcIndex: 0,
-    fcFlipped: false,
-    matchSelectedLeft: null,
-    matchSolved: [],
-    quizIndex: 0,
-    quizScore: 0,
-    quizStreak: 0,
-    quizAnswered: null,
-  
     // 62 Iranian Languages Registry
     languages: IRANIAN_62_SEED,
-  
-    // Course Lesson Paths per Language
-    courseLessons: {
-      sgh: [
-        { id: 'sgh_1', title: { ru: 'Основы и приветствия', tgk: 'Асосҳо ва салом', en: 'Basics & Greetings' }, status: 'completed', xp: 40, prompt: 'Как сказать «Вода» по-шугнански?', targetWord: 'хиц', ipa: '/xits/', options: ['хиц', 'мод', 'хӯр', 'йӣв'], correct: 0 },
-        { id: 'sgh_2', title: { ru: 'Семья и родство', tgk: 'Оила ва хешутабор', en: 'Family & Kinship' }, status: 'completed', xp: 45, prompt: 'Выберите перевод слова «Мать» (sgh):', targetWord: 'мод', ipa: '/moːd/', options: ['хиц', 'мод', 'хӯр', 'башанд'], correct: 1 },
-        { id: 'sgh_3', title: { ru: 'Природа Памира', tgk: 'Табиати Помир', en: 'Pamir Nature' }, status: 'active', xp: 50, prompt: 'Какое слово означает «Солнце» в шугнанском?', targetWord: 'хӯр', ipa: '/xuːr/', options: ['йӣв', 'об', 'хӯр', 'модар'], correct: 2 },
-        { id: 'sgh_4', title: { ru: 'Числительные 1–10', tgk: 'Шумораҳо 1–10', en: 'Numbers 1–10' }, status: 'locked', xp: 55, prompt: 'Как будет «Один» по-шугнански?', targetWord: 'йӣв', ipa: '/jiːw/', options: ['йӣв', 'як', 'ив', 'якк'], correct: 0 }
-      ],
-      tgk: [
-        { id: 'tgk_1', title: { ru: 'Приветствия и этикет', tgk: 'Салом ва одоб', en: 'Greetings & Etiquette' }, status: 'completed', xp: 40, prompt: 'Переведите «Салом, ҷаҳон!»: ', targetWord: 'Салом, ҷаҳон!', ipa: '/saˈlɔm dʒaˈhɔn/', options: ['Привет, мир!', 'Чистая вода', 'Яркое солнце', 'Моя мать'], correct: 0 },
-        { id: 'tgk_2', title: { ru: 'Природа и стихии', tgk: 'Табиат ва унсурҳо', en: 'Nature & Elements' }, status: 'active', xp: 50, prompt: 'Как будет «Солнце» на таджикском?', targetWord: 'офтоб / хуршед', ipa: '/ɔfˈtɔb/', options: ['об', 'модар', 'офтоб / хуршед', 'як'], correct: 2 }
-      ],
-      yai: [
-        { id: 'yai_1', title: { ru: 'Наследие Согдианы', tgk: 'Мероси Суғд', en: 'Sogdian Heritage' }, status: 'active', xp: 50, prompt: 'Как будет «Вода» по-ягнобски?', targetWord: 'хац', ipa: '/xats/', options: ['хац', 'об', 'хиц', 'آپ'], correct: 0 }
-      ],
-      bal: [
-        { id: 'bal_1', title: { ru: 'Введение в белуджский', tgk: 'Муқаддимаи балучӣ', en: 'Intro to Balochi' }, status: 'active', xp: 50, prompt: 'Как пишется «Вода» по-белуджски?', targetWord: 'آپ', ipa: '/aːp/', options: ['آپ', 'مات', 'روچ', 'یک'], correct: 0 }
-      ],
-      fas: [
-        { id: 'fas_1', title: { ru: 'Персидская лексика', tgk: 'Луғати форсӣ', en: 'Persian Lexicon' }, status: 'active', xp: 50, prompt: 'Выберите значение слова «خورشید»:', targetWord: 'خورشید', ipa: '/xoɾˈʃiːd/', options: ['Солнце', 'Вода', 'Мать', 'Один'], correct: 0 }
-      ]
-    },
   
     // Concepts
     concepts: [

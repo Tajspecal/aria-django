@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views_auth, views_content, views_learning, views_social
+from . import views_auth, views_content, views_social
 
 urlpatterns = [
     # --- вход и профиль ---
@@ -24,16 +24,8 @@ urlpatterns = [
     path('submissions/<int:submission_id>/withdraw', views_content.submission_withdraw),
     path('events', views_content.event),
 
-    # --- курсы и игры ---
-    path('courses/enroll', views_learning.course_enroll),
-    path('courses/<str:iso>/path', views_learning.course_path),
-    path('lessons/<int:lesson_id>', views_learning.lesson_detail),
-    path('lessons/<int:lesson_id>/complete', views_learning.lesson_complete),
-    path('games/flashcards', views_learning.game_flashcards),
-    path('games/flashcards/result', views_learning.flashcard_result),
-    path('games/match', views_learning.game_match),
-    path('games/blitz', views_learning.game_blitz),
-    path('games/complete', views_learning.game_complete),
+    # --- активный язык изучения ---
+    path('courses/enroll', views_auth.course_enroll),
 
     # --- люди, рейтинг, чаты ---
     path('social', views_social.social_lists),

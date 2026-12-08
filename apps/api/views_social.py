@@ -4,12 +4,8 @@ from datetime import timedelta
 from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
-from django.utils import timezone
-
 from apps.accounts.models import User
 from apps.catalog.models import Language
-from apps.progress import rules
-from apps.progress.models import CourseEnrollment, UserStats
 from apps.social.models import Block, Follow, Message, Report, Thread, ThreadMember
 
 from .utils import ApiError, api, clean_str, int_param, read_json
@@ -123,35 +119,7 @@ def report_create(request):
 # ---------------------------------------------------------------------------
 @api(auth=True)
 def leaderboard(request):
-    code = request.GET.get('lang', 'all')
-    today = timezone.localdate()
-    rows = []
-    if code and code != 'all':
-        qs = (CourseEnrollment.objects.filter(language__code=code, xp__gt=0)
-              .select_related('user', 'language').order_by('-xp')[:50])
-        user_ids = [e.user_id for e in qs]
-        stats = {s.user_id: s for s in UserStats.objects.filter(user_id__in=user_ids)}
-        for e in qs:
-            s = stats.get(e.user_id)
-            rows.append((e.user, e.xp, rules.effective_streak(s.last_active, today, s.streak) if s else 0, code))
-    else:
-        top = list(UserStats.objects.filter(xp__gt=0).select_related('user').order_by('-xp')[:50])
-        best_course = {}
-        for e in (CourseEnrollment.objects.filter(user_id__in=[s.user_id for s in top])
-                  .select_related('language').order_by('-xp')):
-            best_course.setdefault(e.user_id, e.language.code)
-        for s in top:
-            rows.append((
-                s.user, s.xp, rules.effective_streak(s.last_active, today, s.streak),
-                best_course.get(s.user_id, ''),
-            ))
-    return {'entries': [
-        {
-            'id': u.username, 'name': u.display_name, 'handle': u.handle, 'langIso': lang,
-            'xp': xp, 'streak': streak, 'isCurrentUser': u.pk == request.user.pk,
-        }
-        for u, xp, streak, lang in rows
-    ]}
+    return {'entries': []}
 
 
 # ---------------------------------------------------------------------------

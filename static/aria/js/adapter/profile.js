@@ -10,7 +10,7 @@
     origProfile.call(this, container);
     const me = S.me;
     if (!me) return;
-    ['social', 'threads', 'achievements'].forEach((key) => {
+    ['social', 'threads'].forEach((key) => {
       const state = DATA_LOADS[key];
       if (!state.loaded) {
         ensureData(key).then(() => {
@@ -87,37 +87,8 @@
         }, 150);
       });
     });
-    // кнопка языка فارسی рядом с тремя исходными
-    const buttons = container.querySelectorAll('button[onclick*="setUILang"]');
-    const last = buttons[buttons.length - 1];
-    if (last && !container.querySelector('button[onclick*="\'fa\'"]')) {
-      const selected = S.uiLang === 'fa';
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('onclick', "AriaApp.setUILang('fa'); AriaApp.openSubScreen('settings'); AriaApp.showStatus('✓ فارسی');");
-      btn.className = last.className.replace(/bg-cobaltBrand\/10 border-cobaltBrand dark:border-indigo-400|bg-paperSubtle dark:bg-slateSubtle border-paperBorder dark:border-slateBorder/, selected
-        ? 'bg-cobaltBrand/10 border-cobaltBrand dark:border-indigo-400'
-        : 'bg-paperSubtle dark:bg-slateSubtle border-paperBorder dark:border-slateBorder');
-      btn.innerHTML = `<div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-lg font-mono text-xs font-bold flex items-center justify-center ${selected ? 'bg-cobaltBrand text-white' : 'bg-paperCard dark:bg-slateCard text-inkMuted'}">FA</span>
-          <div><div class="text-xs font-bold text-inkPrimary dark:text-white">فارسی</div><div class="text-[11px] text-inkMuted dark:text-slate-400">رابط به زبان فارسی</div></div>
-        </div><span class="text-xs font-bold ${selected ? 'text-cobaltBrand dark:text-indigo-300' : 'text-transparent'}">✓</span>`;
-      last.insertAdjacentElement('afterend', btn);
-    }
   };
 
-  const origRankings = A.renderRankingsView;
-  A.renderRankingsView = function (container) {
-    const key = S.rankingLangFilter;
-    if (M.leaderboardKey !== key) {
-      M.leaderboardKey = key;
-      api('/api/leaderboard?lang=' + encodeURIComponent(key)).then((d) => {
-        S.leaderboardEntries = d.entries;
-        if (S.activeTab === 'profile' && S.subScreen === 'rankings') A.render();
-      }).catch(() => {});
-    }
-    return origRankings.call(this, container);
-  };
 
   /* ----------------------------------------------------------------------
      Опрос сервера: новые сообщения и счётчик непрочитанного

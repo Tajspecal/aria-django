@@ -8,7 +8,8 @@
     const appLangs = [
       { code: 'ru', title: 'Русский', sub: 'Интерфейс на русском языке', tag: 'RU' },
       { code: 'tgk', title: 'Тоҷикӣ', sub: 'Интерфейс бо забони тоҷикӣ', tag: 'TGK' },
-      { code: 'en', title: 'English', sub: 'Interface in English', tag: 'EN' }
+      { code: 'en', title: 'English', sub: 'Interface in English', tag: 'EN' },
+      { code: 'fa', title: 'فارسی', sub: 'رابط به زبان فارسی', tag: 'FA' }
     ];
 
     container.innerHTML = `

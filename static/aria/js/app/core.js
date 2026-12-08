@@ -58,8 +58,11 @@
   },
 
   setUILang(code) {
-    AriaState.uiLang = code;
-    document.documentElement.lang = code === 'tgk' ? 'tg' : code;
+    const normalized = I18N[code] ? code : 'ru';
+    AriaState.uiLang = normalized;
+    document.documentElement.lang = normalized === 'tgk' ? 'tg' : normalized;
+    document.documentElement.dir = normalized === 'fa' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('aria.ui', normalized); } catch (e) { /* ignore */ }
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       el.textContent = this.t(key);
@@ -129,7 +132,6 @@
     if (AriaState.activeTab === 'lessons') {
       headerEl.classList.remove('hidden');
       const lang = this.getLangObj(AriaState.activeCourseIso);
-      const lvl = (AriaState.courseLevels[lang.iso] || 1.0).toFixed(1);
       leftSlot.innerHTML = `
         <button
           type="button"
@@ -140,7 +142,9 @@
           <span class="px-1.5 py-0.5 rounded-md aria-gradient-cobalt text-white text-[11px] font-bold tracking-wide">
             ${this.esc(lang.glyph)}
           </span>
-          <span class="text-xs font-extrabold text-inkPrimary dark:text-white">${lvl}</span>
+          <span class="max-w-24 truncate text-xs font-extrabold text-inkPrimary dark:text-white">
+            ${this.esc(lang.name[AriaState.uiLang] || lang.name.en)}
+          </span>
           <svg class="w-3.5 h-3.5 text-inkMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
@@ -149,11 +153,11 @@
         <div class="flex items-center gap-3 text-xs font-bold">
           <span class="inline-flex items-center gap-1 text-amberBrand" title="Streak">
             <span>🔥</span>
-            <span>${AriaState.userStreak}</span>
+            <span>—</span>
           </span>
           <span class="inline-flex items-center gap-1 text-cobaltBrand dark:text-indigo-300" title="XP">
             <span>⚡</span>
-            <span>${AriaState.userXP}</span>
+            <span>—</span>
           </span>
         </div>
       `;
@@ -176,16 +180,11 @@
 
     if (tab === 'lessons') {
       if (sub === 'course_picker') return this.renderCoursePicker(main);
-      if (sub === 'lesson_player') return this.renderLessonPlayer(main);
-      if (sub === 'grammar_guide') return this.renderGrammarGuide(main);
-      return this.renderLessonsHub(main);
+      return this.renderUnavailableFeature(main, 'lessons');
     }
 
     if (tab === 'games') {
-      if (sub === 'game_flashcards') return this.renderGameFlashcards(main);
-      if (sub === 'game_match') return this.renderGameMatch(main);
-      if (sub === 'game_quiz') return this.renderGameQuiz(main);
-      return this.renderGamesHub(main);
+      return this.renderUnavailableFeature(main, 'games');
     }
 
     if (tab === 'dictionary') {
@@ -207,6 +206,65 @@
       if (sub === 'settings') return this.renderSettingsView(main);
       return this.renderProfile(main);
     }
+  },
+
+  renderUnavailableFeature(container, feature) {
+    const isLessons = feature === 'lessons';
+    container.innerHTML = `
+      <div class="bg-paperCard dark:bg-slateCard border border-paperBorder dark:border-slateBorder rounded-2xl p-6 text-center space-y-3 shadow-2xs">
+        <div class="text-4xl">${isLessons ? '📚' : '🎮'}</div>
+        <h1 class="text-lg font-extrabold text-inkPrimary dark:text-white">
+          ${this.t(isLessons ? 'lessons.placeholder_title' : 'games.placeholder_title')}
+        </h1>
+        <p class="text-xs text-inkMuted dark:text-slate-400 leading-relaxed">
+          ${this.t(isLessons ? 'lessons.placeholder_text' : 'games.placeholder_text')}
+        </p>
+      </div>
+    `;
+  },
+
+  renderCoursePicker(container) {
+    const ui = AriaState.uiLang;
+    container.innerHTML = `
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="AriaApp.openSubScreen(null)" class="inline-flex items-center gap-1.5 text-xs font-bold text-cobaltBrand dark:text-indigo-300">
+          <span>←</span>
+          <span>${this.t('common.back')}</span>
+        </button>
+        <h1 class="text-sm font-bold text-inkPrimary dark:text-white">
+          ${this.t('lessons.add_course_title')}
+        </h1>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2">
+        ${AriaState.languages.map(lang => {
+          const selected = lang.iso === AriaState.activeCourseIso;
+          const name = lang.name[ui] || lang.name.en || lang.name.ru;
+          return `
+            <button
+              type="button"
+              onclick="AriaApp.selectActiveCourse('${lang.iso}');"
+              class="w-full px-3 py-3 rounded-xl border flex items-center justify-between text-left transition ${
+                selected
+                  ? 'bg-cobaltBrand/10 border-cobaltBrand dark:border-indigo-400'
+                  : 'bg-paperCard dark:bg-slateCard border-paperBorder dark:border-slateBorder'
+              }"
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-lg aria-gradient-cobalt text-white text-xs font-bold flex items-center justify-center shrink-0">
+                  ${this.esc(lang.glyph)}
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-xs font-bold text-inkPrimary dark:text-white truncate">${this.esc(name)}</span>
+                  <span class="block text-[10.5px] text-inkMuted">${this.esc(lang.iso)} · ${this.esc(lang.native)}</span>
+                </span>
+              </span>
+              <span class="text-xs font-bold ${selected ? 'text-cobaltBrand dark:text-indigo-300' : 'text-transparent'}">✓</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
   },
   });
 })(window.AriaApp, window.AriaState, window.AriaI18N);

@@ -180,9 +180,8 @@
       example,
       exampleTr
     });
-    AriaState.userXP += 25;
     this.openSubScreen(null);
-    this.showStatus(`✓ Слово «${word}» добавлено в словарь (+25 XP)`);
+    this.showStatus(`✓ Слово «${word}» добавлено в словарь`);
   },
   });
 })(window.AriaApp, window.AriaState, window.AriaI18N);

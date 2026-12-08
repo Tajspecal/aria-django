@@ -9,7 +9,6 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from apps.catalog.models import DictionaryEntry, Language
 from apps.contributions import voting
 from apps.contributions.models import Submission, WordVote
-from apps.progress.services import bump_counter
 
 from .payloads import (
     pending_queryset,
@@ -145,9 +144,6 @@ def vote(request):
         user=user, **lookup,
         defaults={'value': value, 'suggestion': suggestion if value == voting.VOTE_NO else ''},
     )
-    if created:
-        bump_counter(user, 'votes_cast')
-
     summaries, mine = vote_summaries(kind, [target_id], {target_id: language_id}, user)
     tally = summaries[target_id]
     if kind == 'entry':
@@ -264,8 +260,5 @@ def submission_withdraw(request, submission_id):
 
 @api(methods=('POST',), auth=True)
 def event(request):
-    """Счётчики для достижений (например, сравнение когнатов)."""
-    data = read_json(request)
-    if data.get('type') == 'cognate_compare':
-        bump_counter(request.user, 'cognate_compares')
+    """Событие интерфейса без начисления XP и счётчиков."""
     return {'ok': True}

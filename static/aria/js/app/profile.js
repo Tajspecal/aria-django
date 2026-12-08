@@ -5,25 +5,14 @@
   /* =====================================================================
      TAB 5: ПРОФИЛЬ
      - Top header with 'Рейтинги' and 'Настройки' inline buttons
-     - Level calculation (floor(XP / 500) + 1) & progress bar
      - Known Languages ('Уже знаю'), Subscriptions ('На кого подписан'), Achievements
      ===================================================================== */
-  getLevelInfo(xp) {
-    const xpPerLevel = 500;
-    const safeXP = Math.max(0, Number(xp) || 0);
-    const level = Math.floor(safeXP / xpPerLevel) + 1;
-    const intoLevel = safeXP % xpPerLevel;
-    const pct = Math.round((intoLevel / xpPerLevel) * 100);
-    return { level, intoLevel, xpPerLevel, pct };
-  },
-
   renderProfile(container) {
     const ui = AriaState.uiLang;
     const isDark = document.documentElement.classList.contains('dark');
     const followingUsers = AriaState.socialUsers.filter(u => u.isFollowing);
     const followersCount = AriaState.socialUsers.filter(u => u.followsYou).length;
     const subscribedChannels = AriaState.threads.filter(t => t.type === 'channel' && t.subscribed);
-    const lvlInfo = this.getLevelInfo(AriaState.userXP);
 
     container.innerHTML = `
       <!-- Top Profile Bar with 'Рейтинги' and 'Настройки' buttons -->
@@ -76,25 +65,12 @@
             <h2 class="text-sm font-extrabold text-inkPrimary dark:text-white leading-snug">MIRZOBOQI RAHIMZODA (Имрон)</h2>
             <p class="text-xs text-inkMuted dark:text-slate-400 truncate">@faridun_pamir · Хорог</p>
             <div class="flex items-center gap-2 mt-1 text-[11px] font-bold">
-              <span class="px-2 py-0.5 rounded-md bg-cobaltBrand/12 text-cobaltBrand dark:text-indigo-300">
-                ${this.t('profile.level_label')} ${lvlInfo.level}
-              </span>
-              <span class="text-amberBrand">🔥 ${AriaState.userStreak} дн.</span>
-              <span class="text-inkMuted dark:text-slate-300">⚡ ${AriaState.userXP} XP</span>
+              <span class="text-amberBrand">🔥 —</span>
+              <span class="text-inkMuted dark:text-slate-300">⚡ — XP</span>
             </div>
           </div>
         </div>
 
-        <!-- Level XP Progress Bar -->
-        <div class="bg-paperSubtle dark:bg-slateSubtle rounded-xl p-3 space-y-1.5 border border-paperBorder dark:border-slateBorder">
-          <div class="flex items-center justify-between text-[11px] font-bold">
-            <span class="text-cobaltBrand dark:text-indigo-300">${this.t('profile.level_label')} ${lvlInfo.level} → ${lvlInfo.level + 1}</span>
-            <span class="text-inkMuted dark:text-slate-300">${lvlInfo.intoLevel} / ${lvlInfo.xpPerLevel} XP (${this.t('profile.next_level_xp')})</span>
-          </div>
-          <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-            <div class="h-full aria-gradient rounded-full transition-all duration-300" style="width: ${lvlInfo.pct}%"></div>
-          </div>
-        </div>
 
         <div class="grid grid-cols-3 gap-2 pt-1 border-t border-paperBorder dark:border-slateBorder">
           <button type="button" onclick="AriaState.socialListMode='following'; AriaApp.openSubScreen('social_list');" class="bg-paperSubtle dark:bg-slateSubtle hover:border-cobaltBrand/40 border border-transparent rounded-xl py-2.5 px-2 text-center transition">
@@ -219,7 +195,7 @@
       <article class="bg-paperCard dark:bg-slateCard border border-paperBorder dark:border-slateBorder rounded-2xl p-4 space-y-3 shadow-2xs">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-inkPrimary dark:text-white">🎯 ${this.t('profile.studying_langs_title')}</h2>
-          <button type="button" onclick="AriaState.activeTab='lessons'; AriaApp.openSubScreen('course_picker');" class="text-[11px] font-bold text-cobaltBrand dark:text-indigo-300">
+          <button type="button" onclick="AriaApp.switchTab('dictionary')" class="text-[11px] font-bold text-cobaltBrand dark:text-indigo-300">
             62 языка →
           </button>
         </div>
@@ -227,7 +203,6 @@
         <div class="space-y-2">
           ${AriaState.enrolledCourses.map(iso => {
             const l = this.getLangObj(iso);
-            const lvl = (AriaState.courseLevels[iso] || 1.0).toFixed(1);
             const isActive = iso === AriaState.activeCourseIso;
             return `
               <button
@@ -245,7 +220,6 @@
                   </span>
                   <div class="min-w-0">
                     <div class="text-xs font-bold text-inkPrimary dark:text-white truncate">${this.esc(l.name[ui])} (${l.iso})</div>
-                    <div class="text-[10.5px] text-inkMuted">Уровень курса: ${lvl}</div>
                   </div>
                 </div>
                 <span class="text-[11px] font-bold ${isActive ? 'text-cobaltBrand dark:text-indigo-300' : 'text-inkMuted'}">
@@ -260,42 +234,12 @@
       <!-- 5. ACHIEVEMENTS -->
       <article class="bg-paperCard dark:bg-slateCard border border-paperBorder dark:border-slateBorder rounded-2xl p-4 space-y-3 shadow-2xs">
         <h2 class="text-sm font-bold text-inkPrimary dark:text-white">🏆 ${this.t('profile.achievements_title')}</h2>
-
-        <div class="grid grid-cols-1 gap-2.5">
-          ${AriaState.achievements.map(ach => `
-            <div class="bg-paperSubtle dark:bg-slateSubtle border border-paperBorder dark:border-slateBorder rounded-xl p-3 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-cobaltBrand/12 text-xl flex items-center justify-center shrink-0">
-                ${ach.icon}
-              </div>
-              <div class="flex-1 min-w-0 space-y-1">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-inkPrimary dark:text-white truncate">${this.esc(ach.title[ui])}</span>
-                  <span class="font-mono text-[10.5px] font-bold ${ach.progress === 100 ? 'text-cobaltBrand dark:text-indigo-300' : 'text-magentaBrand'}">${ach.progress}%</span>
-                </div>
-                <p class="text-[11px] text-inkMuted truncate">${this.esc(ach.desc[ui])}</p>
-                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                  <div class="h-full aria-gradient rounded-full" style="width: ${ach.progress}%"></div>
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
+        <p class="text-xs text-inkMuted dark:text-slate-400">Раздел достижений появится позже.</p>
       </article>
     `;
   },
 
   renderRankingsView(container) {
-    const ui = AriaState.uiLang;
-    const myEntry = AriaState.leaderboardEntries.find(e => e.isCurrentUser);
-    if (myEntry) {
-      myEntry.xp = AriaState.userXP;
-      myEntry.streak = AriaState.userStreak;
-    }
-
-    const filtered = AriaState.leaderboardEntries
-      .filter(e => AriaState.rankingLangFilter === 'all' || e.langIso === AriaState.rankingLangFilter)
-      .sort((a, b) => b.xp - a.xp);
-
     container.innerHTML = `
       <div class="flex items-center justify-between">
         <button type="button" onclick="AriaApp.openSubScreen(null)" class="inline-flex items-center gap-1.5 text-xs font-bold text-cobaltBrand dark:text-indigo-300">
@@ -305,43 +249,8 @@
         <h2 class="text-sm font-bold text-inkPrimary dark:text-white">🏆 ${this.t('rankings.title')}</h2>
       </div>
 
-      <select
-        onchange="AriaState.rankingLangFilter = this.value; AriaApp.render();"
-        class="w-full px-3 py-2.5 bg-paperCard dark:bg-slateCard border border-paperBorder dark:border-slateBorder rounded-2xl text-xs font-semibold"
-      >
-        <option value="all" ${AriaState.rankingLangFilter === 'all' ? 'selected' : ''}>${this.t('rankings.all_langs')} (62 языка)</option>
-        ${AriaState.languages.slice(0, 15).map(l => `
-          <option value="${l.iso}" ${AriaState.rankingLangFilter === l.iso ? 'selected' : ''}>
-            ${l.name[ui]} (${l.iso})
-          </option>
-        `).join('')}
-      </select>
-
-      <div class="space-y-2">
-        ${filtered.map((entry, index) => {
-          const lang = this.getLangObj(entry.langIso);
-          const lvl = this.getLevelInfo(entry.xp).level;
-          const medal = index === 0 ? '🥇' : (index === 1 ? '🥈' : (index === 2 ? '🥉' : `#${index + 1}`));
-          return `
-            <div class="bg-paperCard dark:bg-slateCard border ${entry.isCurrentUser ? 'border-cobaltBrand ring-1 ring-cobaltBrand/30' : 'border-paperBorder dark:border-slateBorder'} rounded-2xl p-3.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-8 text-center font-extrabold text-sm text-inkPrimary dark:text-white shrink-0">${medal}</div>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-xs font-bold text-inkPrimary dark:text-white truncate">${this.esc(entry.name)}</span>
-                    ${entry.isCurrentUser ? `<span class="px-1.5 py-0.5 rounded bg-cobaltBrand text-white text-[9.5px] font-bold">${this.t('rankings.you_badge')}</span>` : ''}
-                  </div>
-                  <div class="text-[10.5px] text-inkMuted truncate">
-                    ${this.t('profile.level_label')} ${lvl} · ${this.esc(lang.name[ui])} (${lang.iso}) · 🔥 ${entry.streak}д
-                  </div>
-                </div>
-              </div>
-              <div class="text-right shrink-0">
-                <div class="text-xs font-extrabold text-cobaltBrand dark:text-indigo-300">${entry.xp} XP</div>
-              </div>
-            </div>
-          `;
-        }).join('')}
+      <div class="bg-paperCard dark:bg-slateCard border border-paperBorder dark:border-slateBorder rounded-2xl p-6 text-center text-xs text-inkMuted">
+        Раздел рейтингов появится позже.
       </div>
     `;
   },

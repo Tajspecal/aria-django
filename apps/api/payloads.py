@@ -15,8 +15,7 @@ from apps.catalog.models import (
 )
 from apps.contributions import voting
 from apps.contributions.models import Submission, WordVote
-from apps.progress import rules
-from apps.progress.models import CourseEnrollment, UserStats
+from apps.progress.models import CourseEnrollment
 
 UI = settings.ARIA_UI_LANGS
 DEFAULT_SCRIPTS = ['cyrillic', 'latin']
@@ -257,15 +256,7 @@ def pending_queryset():
 # ---------------------------------------------------------------------------
 # Пользователь
 # ---------------------------------------------------------------------------
-def get_stats(user) -> UserStats:
-    stats, _ = UserStats.objects.get_or_create(user=user)
-    return stats
-
-
 def serialize_me(user) -> dict:
-    stats = get_stats(user)
-    today = timezone.localdate()
-    streak = rules.effective_streak(stats.last_active, today, stats.streak)
     lang_codes = dict(Language.objects.values_list('id', 'code'))
     known = [
         {'iso': lang_codes.get(k.language_id, ''), 'level': k.level, 'levelLabel': k.get_level_display()}
@@ -274,8 +265,6 @@ def serialize_me(user) -> dict:
     enrolled = [
         {
             'iso': lang_codes.get(e.language_id, ''),
-            'xp': e.xp,
-            'level': rules.course_level(e.xp),
             'active': e.is_active,
         }
         for e in CourseEnrollment.objects.filter(user=user).order_by('id')
@@ -292,10 +281,6 @@ def serialize_me(user) -> dict:
         'uiLang': user.ui_lang,
         'nativeLanguage': lang_codes.get(user.native_language_id, ''),
         'settings': user_settings,
-        'xp': stats.xp,
-        'streak': streak,
-        'bestStreak': stats.best_streak,
-        'levelInfo': rules.level_info(stats.xp),
         'knownLanguages': known,
         'enrolled': enrolled,
         'isStaff': bool(user.is_staff),

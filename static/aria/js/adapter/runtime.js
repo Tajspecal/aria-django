@@ -239,6 +239,10 @@
      ---------------------------------------------------------------------- */
   I18N.fa = {
     'nav.lessons': 'درس‌ها', 'nav.games': 'بازی‌ها', 'nav.dictionary': 'واژه‌نامه', 'nav.chats': 'گفت‌وگوها', 'nav.profile': 'نمایه',
+    'lessons.placeholder_title': 'درس‌ها بعداً اضافه می‌شوند',
+    'lessons.placeholder_text': 'این بخش در حال طراحی است و قالب درس‌ها هنوز مشخص نیست.',
+    'games.placeholder_title': 'بازی‌ها بعداً اضافه می‌شوند',
+    'games.placeholder_text': 'مکانیک بازی‌ها به‌صورت بخش جداگانه طراحی خواهد شد.',
     'common.back': 'بازگشت', 'common.listen': 'گوش دادن', 'common.new': 'جدید',
     'lessons.module_tag': 'مرحله ۱، بخش ۱', 'lessons.grammar_btn': 'راهنما', 'lessons.start': 'شروع',
     'lessons.switch_course': 'دوره‌های من و فهرست ۶۲ زبان', 'lessons.level_progress': 'پیشرفت سطح',
@@ -279,14 +283,13 @@
      ---------------------------------------------------------------------- */
   const BOOT = {
     phase: 'loading', error: '', mode: 'login', authError: '', authInfo: '',
-    busy: false, resetSent: false, resetUid: '', resetToken: '',
+    busy: false, resetSent: false, resetUid: '', resetToken: '', uiLangExplicit: false,
   };
   const COURSE_LOADING = {};
   const DATA_LOADS = {
     words: { loaded: false, promise: null, error: null },
     threads: { loaded: false, promise: null, error: null },
     social: { loaded: false, promise: null, error: null },
-    achievements: { loaded: false, promise: null, error: null },
   };
   const WORD_PAGE_SIZE = 100;
   const WORD_PAGER = {
@@ -371,6 +374,6 @@
   window.AriaAdapter = {
     A, S, UI_LANGS, h, ARABIC_RE, AT, at, BOOT, COURSE_LOADING, DATA_LOADS,
     WORD_PAGE_SIZE, WORD_PAGER, COMPARISON_CACHE, EMBLEM, INPUT_CLS, CARD_CLS, BTN_PRIMARY,
-    api, say, warn, leaderboardKey: null,
+    api, say, warn,
   };
 })();

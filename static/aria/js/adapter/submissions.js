@@ -8,7 +8,6 @@
     if (name === 'game_flashcards') M.startFlashcards();
     else if (name === 'game_quiz') M.startBlitz();
     else if (name === 'game_match') M.startMatch();
-    else if (name === 'rankings') M.leaderboardKey = null;
     else if (name === 'word_submit') S.subDraft = null;
     else if (name === 'cognate_detail') api('/api/events', { body: { type: 'cognate_compare' } }).catch(() => {});
     return origOpen.call(this, name);

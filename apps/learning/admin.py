@@ -6,7 +6,7 @@ from .models import Lesson, LessonConcept, Unit
 class LessonInline(admin.TabularInline):
     model = Lesson
     extra = 0
-    fields = ('position', 'title', 'xp_reward')
+    fields = ('position', 'title')
     show_change_link = True
 
 
@@ -28,6 +28,6 @@ class LessonConceptInline(admin.TabularInline):
 
 @admin.register(Lesson)
 class LessonAdmin(admin.ModelAdmin):
-    list_display = ('__str__', 'unit', 'position', 'xp_reward')
+    list_display = ('__str__', 'unit', 'position')
     raw_id_fields = ('unit',)
     inlines = [LessonConceptInline]

@@ -28,7 +28,6 @@ class Lesson(models.Model):
     unit = models.ForeignKey(Unit, models.CASCADE, related_name='lessons')
     position = models.PositiveIntegerField(default=0)
     title = models.JSONField('название', default=dict)
-    xp_reward = models.PositiveIntegerField('XP за урок', default=50)
 
     class Meta:
         ordering = ['unit_id', 'position']

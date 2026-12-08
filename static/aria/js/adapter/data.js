@@ -34,14 +34,10 @@
 
   function applyMe(me) {
     S.me = me;
-    S.userXP = me.xp;
-    S.userStreak = me.streak;
     S.settings = Object.assign({ showIPA: true, autoAudio: true, notifications: true }, me.settings || {});
     S.knownLanguages = (me.knownLanguages || []).filter((k) => k.iso)
       .map((k) => ({ iso: k.iso, level: k.levelLabel, levelCode: k.level }));
     S.enrolledCourses = (me.enrolled || []).map((e) => e.iso).filter(Boolean);
-    S.courseLevels = {};
-    (me.enrolled || []).forEach((e) => { S.courseLevels[e.iso] = e.level; });
   }
 
   async function loadWords() {
@@ -212,19 +208,6 @@
     loadMoreWords();
   }
 
-  async function loadCourse(iso) {
-    const d = await api('/api/courses/' + encodeURIComponent(iso) + '/path');
-    S.courseLessons[iso] = d.lessons.map((l) => ({
-      id: l.id, title: fillTitle(l.title), status: l.status, xp: l.xp, unitId: l.unitId,
-    }));
-  }
-
-  async function loadAchievements() {
-    const d = await api('/api/me');
-    if (d.achievements) S.achievements = d.achievements;
-    if (d.me) applyMe(d.me);
-  }
-
   function mergeUsers(list) {
     list.forEach((u) => {
       const card = { id: u.id, name: u.name, handle: u.handle, bio: u.bio || '', isFollowing: !!u.isFollowing, followsYou: !!u.followsYou };
@@ -302,7 +285,6 @@
     words: loadWords,
     threads: loadThreads,
     social: loadSocial,
-    achievements: loadAchievements,
   };
 
   function ensureData(key) {
@@ -364,10 +346,10 @@
      Запуск
      ---------------------------------------------------------------------- */
   function resetDemoState() {
-    S.words = []; S.concepts = []; S.comparisonWords = []; S.threads = []; S.courseLessons = {}; S.socialUsers = [];
-    S.leaderboardEntries = []; S.achievements = []; S.knownLanguages = []; S.enrolledCourses = [];
-    S.courseLevels = {}; S.userXP = 0; S.userStreak = 0; S.me = null;
-    S.selectedConceptId = null; S.activeLessonId = null;
+    S.words = []; S.concepts = []; S.comparisonWords = []; S.threads = []; S.socialUsers = [];
+    S.knownLanguages = []; S.enrolledCourses = [];
+    S.me = null;
+    S.selectedConceptId = null;
     WORD_PAGER.generation += 1;
     Object.assign(WORD_PAGER, {
       language: '', offset: 0, total: 0, hasMore: false, loading: false, error: null,
@@ -389,9 +371,18 @@
       const v = localStorage.getItem('aria.ui');
       if (UI_LANGS.includes(v)) return v;
     } catch (e) { /* нет доступа к хранилищу */ }
-    const nav = (navigator.language || 'ru').slice(0, 2).toLowerCase();
-    if (nav === 'tg') return 'tgk';
-    return UI_LANGS.includes(nav) ? nav : 'ru';
+    const browserLanguages = [
+      ...(navigator.languages || []),
+      navigator.language || '',
+    ];
+    for (const item of browserLanguages) {
+      const code = String(item || '').trim().toLowerCase();
+      if (code === 'fa' || code.startsWith('fa-')) return 'fa';
+      if (code === 'tg' || code === 'tgk' || code.startsWith('tg-')) return 'tgk';
+      if (code === 'en' || code.startsWith('en-')) return 'en';
+      if (code === 'ru' || code.startsWith('ru-')) return 'ru';
+    }
+    return 'ru';
   }
 
   async function boot() {
@@ -428,7 +419,7 @@
     if (enrolledActive && S.languages.some((l) => l.iso === enrolledActive.iso)) S.activeCourseIso = enrolledActive.iso;
     fixDictDefaults();
     BOOT.phase = 'ready';
-    S.activeTab = 'lessons';
+    S.activeTab = 'dictionary';
     S.subScreen = null;
     A.updateBottomNavUI();
     A.render();
@@ -466,7 +457,6 @@
   M.loadMoreWords = loadMoreWords;
   M.loadComparisonsForWords = loadComparisonsForWords;
   M.attachWordPagination = attachWordPagination;
-  M.loadCourse = loadCourse;
   M.loadSocial = loadSocial;
   M.loadThreads = loadThreads;
   M.mergeUsers = mergeUsers;

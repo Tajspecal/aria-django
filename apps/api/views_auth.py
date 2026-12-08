@@ -17,8 +17,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 
 from apps.accounts.models import KnownLanguage, User
 from apps.catalog.models import Language
-from apps.progress.models import CourseEnrollment, UserStats
-from apps.progress.services import achievements_for
+from apps.progress.models import CourseEnrollment
 
 from .payloads import serialize_me
 from .utils import ApiError, api, clean_str, read_json
@@ -82,7 +81,6 @@ def register(request):
                 display_name=name, ui_lang=ui, native_language=native,
                 license_accepted_at=timezone.now(),
             )
-            UserStats.objects.create(user=user)
             if native is not None:
                 KnownLanguage.objects.create(user=user, language=native, level='native')
             CourseEnrollment.objects.create(user=user, language=study_language, is_active=True)
@@ -98,6 +96,7 @@ def login_view(request):
     data = read_json(request)
     ident = clean_str(data.get('login'), 254, 'email или ник', True)
     password = str(data.get('password') or '')
+    ui_lang = data.get('uiLang')
 
     key = f"login:{request.META.get('REMOTE_ADDR', '')}:{ident.lower()}"
     attempts = cache.get(key, 0)
@@ -112,8 +111,31 @@ def login_view(request):
         raise ApiError('Неверный логин или пароль', 401, 'bad_credentials')
 
     cache.delete(key)
+    if ui_lang in settings.ARIA_UI_LANGS:
+        authenticated.ui_lang = ui_lang
+        authenticated.save(update_fields=['ui_lang'])
     login(request, authenticated)
     return {'me': serialize_me(authenticated)}
+
+
+@api(methods=('POST',), auth=True)
+def course_enroll(request):
+    data = read_json(request)
+    language = _language_or_none(data.get('iso'))
+    if language is None:
+        raise ApiError('Такого языка нет в каталоге')
+    if not language.is_study_language:
+        raise ApiError('Выберите один из 62 иранских языков для изучения')
+
+    enrollment, _ = CourseEnrollment.objects.get_or_create(
+        user=request.user,
+        language=language,
+    )
+    if data.get('activate', True):
+        CourseEnrollment.objects.filter(user=request.user).update(is_active=False)
+        enrollment.is_active = True
+        enrollment.save(update_fields=['is_active'])
+    return {'me': serialize_me(request.user)}
 
 
 @api(methods=('POST',))
@@ -178,7 +200,7 @@ def logout_view(request):
 def me(request):
     if not request.user.is_authenticated:
         return {'me': None}
-    return {'me': serialize_me(request.user), 'achievements': achievements_for(request.user)}
+    return {'me': serialize_me(request.user)}
 
 
 @api(methods=('POST',), auth=True)

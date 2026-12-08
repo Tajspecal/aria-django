@@ -4,13 +4,9 @@ from django.db import models
 
 class UserStats(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, models.CASCADE, related_name='stats')
-    xp = models.PositiveIntegerField(default=0)
-    streak = models.PositiveIntegerField(default=0)
-    best_streak = models.PositiveIntegerField(default=0)
-    last_active = models.DateField(null=True, blank=True)
     counters = models.JSONField(
         default=dict, blank=True,
-        help_text='Счётчики для достижений: cognate_compares, votes_cast...',
+        help_text='Будущие счётчики приложения',
     )
 
     class Meta:
@@ -18,7 +14,7 @@ class UserStats(models.Model):
         verbose_name_plural = 'статистика'
 
     def __str__(self):
-        return f'{self.user_id}: {self.xp} XP'
+        return f'Статистика {self.user_id}'
 
 
 class CourseEnrollment(models.Model):
@@ -26,7 +22,6 @@ class CourseEnrollment(models.Model):
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, models.CASCADE, related_name='enrollments')
     language = models.ForeignKey('catalog.Language', models.CASCADE, related_name='+')
-    xp = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField('основной курс', default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 

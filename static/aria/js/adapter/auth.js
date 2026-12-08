@@ -8,6 +8,13 @@
     nativeLanguage: '', studyLanguage: '',
   };
 
+  const origSetUi = A.setUILang;
+  A.setUILang = function (code) {
+    const next = I18N[code] ? code : 'ru';
+    if (BOOT.phase === 'auth' && S.uiLang !== next) BOOT.uiLangExplicit = true;
+    return origSetUi.call(this, next);
+  };
+
   const origRender = A.render;
   let lastScreenKey = '';
 
@@ -35,6 +42,7 @@
     BOOT.authError = '';
     BOOT.authInfo = '';
     BOOT.resetSent = false;
+    BOOT.uiLangExplicit = false;
     REG_STEP = 1;
     A.render();
   });
@@ -247,6 +255,7 @@
     BOOT.resetSent = false;
     BOOT.resetUid = '';
     BOOT.resetToken = '';
+    BOOT.uiLangExplicit = false;
     REG_STEP = 1;
     REG_DRAFT = {
       name: '', username: '', email: '', password: '', license: false,
@@ -332,9 +341,12 @@
           },
         });
       } else {
-        d = await api('/api/auth/login', { quiet401: true, body: { login: val('au-login').trim(), password: val('au-pass') } });
+        const loginBody = { login: val('au-login').trim(), password: val('au-pass') };
+        if (BOOT.uiLangExplicit) loginBody.uiLang = S.uiLang;
+        d = await api('/api/auth/login', { quiet401: true, body: loginBody });
       }
       BOOT.busy = false;
+      BOOT.uiLangExplicit = false;
       REG_STEP = 1;
       REG_DRAFT = {
         name: '', username: '', email: '', password: '', license: false,
